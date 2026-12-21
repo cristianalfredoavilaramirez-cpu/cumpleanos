@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Invitación de Cumpleaños — Para Belen</title>
+<style>
+:root {
+--ivory: #fbf7f2;
+--rose: #d99aa6;
+--rose-dark: #a65c6b;
+--gold: #c8a25a;
+--ink: #3c2f33;
+--muted: #7a666c;
+--card: #fffdfa;
+--border: #ead9d3;
+}
+* { box-sizing: border-box; }
+body {
+margin: 0;
+min-height: 100vh;
+font-family: system-ui, -apple-system, sans-serif;
+background: radial-gradient(circle at top, #fffaf6, #f3e6e4);
+color: var(--ink);
+display: flex;
+justify-content: center;
+padding: 16px;
+overflow-y: auto;
+}
+.app {
+width: 100%;
+max-width: 460px;
+display: flex;
+flex-direction: column;
+gap: 12px;
+}
+.topbar {
+display: flex;
+justify-content: flex-end;
+gap: 8px;
+}
+button {
+border: 1px solid var(--border);
+background: var(--card);
+color: var(--ink);
+border-radius: 999px;
+padding: 10px 14px;
+font-size: 14px;
+cursor: pointer;
+}
+button.primary {
+background: linear-gradient(135deg, var(--gold), #b5893b);
+color: #fff;
+border: none;
+font-weight: 600;
+}
+button.whatsapp {
+background: #25d366;
+color: #fff;
+border: none;
+font-weight: 600;
+}
+.card {
+position: relative;
+background: var(--card);
+border: 1px solid var(--border);
+border-radius: 24px;
+padding: 24px 20px;
+box-shadow: 0 14px 36px rgba(60, 47, 51, 0.08);
+overflow: visible;
+}
+.envelope-front {
+background: #f5e9e4;
+border: 1px solid var(--border);
+border-radius: 20px;
+padding: 36px 20px;
+text-align: center;
+margin: 14px 0 20px;
+cursor: pointer;
+}
+.seal {
+width: 64px;
+height: 64px;
+margin: 14px auto;
+border-radius: 50%;
+background: var(--rose-dark);
+color: #fff;
+display: grid;
+place-items: center;
+font-size: 26px;
+}
+.badge {
+display: inline-flex;
+align-items: center;
+gap: 8px;
+background: #fdf2f4;
+border: 1px solid #eccfd5;
+color: var(--rose-dark);
+padding: 6px 12px;
+border-radius: 999px;
+font-size: 13px;
+font-weight: 600;
+}
+.corners {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 8px;
+margin: 12px 0 16px;
+text-align: center;
+font-size: 12px;
+}
+.corner-box {
+background: #fdf7f5;
+border: 1px solid var(--border);
+border-radius: 14px;
+padding: 8px 4px;
+}
+.corner-letter {
+display: inline-grid;
+place-items: center;
+width: 24px;
+height: 24px;
+margin-top: 4px;
+border-radius: 50%;
+background: var(--rose);
+color: #fff;
+font-weight: 700;
+}
+.detail {
+background: #fcf8f6;
+border: 1px solid var(--border);
+border-radius: 16px;
+padding: 12px 14px;
+margin-bottom: 10px;
+}
+.detail strong { display: block; font-size: 12px; color: var(--muted); text-transform: uppercase; }
+.actions { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+.toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.modal {
+position: fixed;
+inset: 0;
+background: rgba(0, 0, 0, 0.45);
+display: none;
+align-items: center;
+justify-content: center;
+padding: 16px;
+z-index: 30;
+}
+.modal.open { display: flex; }
+.modal-box {
+width: 100%;
+max-width: 440px;
+max-height: 88vh;
+overflow-y: auto;
+background: var(--card);
+border-radius: 20px;
+padding: 20px;
+}
+label { display: block; font-size: 13px; margin-top: 10px; color: var(--muted); }
+input, textarea {
+width: 100%;
+margin-top: 4px;
+padding: 10px;
+border-radius: 12px;
+border: 1px solid var(--border);
+font-family: inherit;
+}
+.hidden { display: none; }
+#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 40; }
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div class="app">
+<div class="topbar">
+<button id="openCustomizerBtn" type="button">Personalizar y compartir</button>
+</div>
+
+<section id="envelopeView" class="card">
+<div class="envelope-front" id="envelopeTap">
+<div style="font-size:18px;font-weight:600;">De: <span id="envFrom">Cristian</span></div>
+<div class="seal">♥</div>
+<div style="font-size:18px;font-weight:600;">Para: <span id="envTo">Belen</span></div>
+</div>
+<div class="actions">
+<button id="openCardBtn" class="primary" type="button">Abrir tu sorpresa</button>
+</div>
+</section>
+
+<section id="cardView" class="card hidden">
+<div class="toolbar">
+<button id="backBtn" type="button">← Sobre</button>
+<button id="audioBtn" type="button">♫ Mañanitas</button>
+</div>
+
+<div class="badge">
+<span>👮‍♀️</span>
+<span>Misión Secreta</span>
+</div>
+
+<div class="corners">
+<div class="corner-box">🐱<div class="corner-letter">B</div></div>
+<div class="corner-box">🐱<div class="corner-letter">C</div></div>
+<div class="corner-box">🐱<div class="corner-letter">P</div></div>
+<div class="corner-box">🐱<div class="corner-letter">A</div></div>
+</div>
+
+<h1 id="cardTitle" style="margin:8px 0 6px;font-size:24px;">Feliz Cumpleaños, Belen</h1>
+<p id="cardMessage" style="margin:0 0 14px;color:var(--muted);">Una celebración especial para ti.</p>
+
+<div class="detail"><strong>Fecha</strong><span id="cardDate">Sábado, 2 de enero de 2027</span></div>
+<div class="detail"><strong>Hora</strong><span id="cardTime">12:20 PM</span></div>
+<div class="detail"><strong>El Plan</strong><span id="cardPlan">Una tarde pensada en ti para que disfrutes y te relajes.</span></div>
+<div class="detail"><strong>Vestimenta</strong><span id="cardDress">Ropa cómoda, llevar tus cosas de belleza como cremas, maquillaje y perfume. Es obligatorio ir con buena actitud, traje de baño y chanclas/sandalias.</span></div>
+
+<div class="actions">
+<button id="acceptBtn" class="primary" type="button">¡Sí, acepto la cita!</button>
+<a id="waConfirmLink" class="whatsapp" href="#" target="_blank" rel="noopener" style="text-align:center;text-decoration:none;padding:12px 14px;border-radius:999px;">Confirmar por WhatsApp</a>
+</div>
+</section>
+</div>
+
+<div id="customModal" class="modal">
+<div class="modal-box">
+<div style="display:flex;justify-content:space-between;align-items:center;">
+<strong>Personalizar y compartir</strong>
+<button id="closeModalBtn" type="button">✕</button>
+</div>
+<label>De<input id="inFrom" value="Cristian" /></label>
+<label>Para<input id="inTo" value="Belen" /></label>
+<label>Fecha<input id="inDate" value="Sábado, 2 de enero de 2027" /></label>
+<label>Hora<input id="inTime" value="12:20 PM" /></label>
+<label>El Plan<textarea id="inPlan" rows="2">Una tarde pensada en ti para que disfrutes y te relajes.</textarea></label>
+<label>Vestimenta<textarea id="inDress" rows="3">Ropa cómoda, llevar tus cosas de belleza como cremas, maquillaje y perfume. Es obligatorio ir con buena actitud, traje de baño y chanclas/sandalias.</textarea></label>
+<label>Tu WhatsApp (con lada, opcional)<input id="inPhone" placeholder="5255..." /></label>
+<label>Enlace generado<input id="shareUrl" readonly /></label>
+<div class="actions">
+<button id="copyBtn" type="button">Copiar enlace</button>
+<a id="shareWaBtn" class="whatsapp" href="#" target="_blank" rel="noopener" style="text-align:center;text-decoration:none;padding:12px 14px;border-radius:999px;">Compartir por WhatsApp</a>
+</div>
+</div>
+</div>
+
+<audio id="birthdayAudio" src="mananitas.mp3" preload="auto" loop></audio>
+
+<script>
+const $` = (id) => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+
+const fields = {
+from: params.get("from") || "Cristian",
+to: params.get("to") || "Belen",
+date: params.get("date") || "Sábado, 2 de enero de 2027",
+time: params.get("time") || "12:20 PM",
+plan: params.get("plan") || "Una tarde pensada en ti para que disfrutes y te relajes.",
+dress: params.get("dress") || "Ropa cómoda, llevar tus cosas de belleza como cremas, maquillaje y perfume. Es obligatorio ir con buena actitud, traje de baño y chanclas/sandalias.",
+phone: params.get("phone") || ""
+};
+
+function syncUI() {
+$("inFrom").value = fields.from; $("inTo").value = fields.to;
+$("inDate").value = fields.date; $("inTime").value = fields.time;
+$("inPlan").value = fields.plan; $("inDress").value = fields.dress;
+`$("inPhone").value = fields.phone;
+
+("envTo").textContent = fields.to;
+{fields.to}; $("cardDate").textContent = fields.date;
+$("cardTime").textContent = fields.time; $("cardPlan").textContent = fields.plan;
+`$("cardDress").textContent = fields.dress;
+
+const qs = new URLSearchParams(fields);
+const url = ${location.origin}${location.pathname}?${qs.toString()};$("shareUrl").value = url;
+
+const confirmMsg = ¡Sí, acepto la cita mi changuito hermoso ❤️😜😬! Nos vemos el ${fields.date} a las ${fields.time} para celebrar mi cumpleaños.;
+const cleanPhone = fields.phone.replace(/\D/g, "");
+{cleanPhone}?text={encodeURIComponent(confirmMsg)}`;
+
+const inviteMsg = Hola ${fields.to}, tienes una invitación especial de ${fields.from}: ${url};$("shareWaBtn").href = https://wa.me/?text=${encodeURIComponent(inviteMsg)}`;
+}
+
+function openCard() {
+$("envelopeView").classList.add("hidden"); $("cardView").classList.remove("hidden");
+const audio = $("birthdayAudio"); audio.play().then(() =&gt; { $("audioBtn").textContent = "❚❚ Pausar"; }).catch(() => {});
+}
+
+$("envelopeTap").addEventListener("click", openCard); $("openCardBtn").addEventListener("click", openCard);
+$("backBtn").addEventListener("click", () =&gt; { $("cardView").classList.add("hidden");
+`$("envelopeView").classList.remove("hidden");
+});
+
+latex
+("audioBtn").addEventListener("click", () =&gt; { const audio = 
+
+("birthdayAudio");
+if (audio.paused) {
+audio.play().catch(() => {});
+latex
+("audioBtn").textContent = "❚❚ Pausar"; } else { audio.pause(); 
+
+("audioBtn").textContent = "♫ Mañanitas";
+}
+});
+
+("customModal").classList.add("open"));
+("customModal").classList.remove("open"));
+
+["inFrom","inTo","inDate","inTime","inPlan","inDress","inPhone"].forEach((id) => {
+latex
+(id).addEventListener("input", () =&gt; { fields.from = 
+
+("inFrom").value.trim() || "Cristian";
+fields.to = ("inDate").value.trim() || "Sábado, 2 de enero de 2027";
+fields.time = ("inPlan").value.trim();
+fields.dress = ("inPhone").value.trim();
+syncUI();
+});
+});
+
+latex
+("copyBtn").addEventListener("click", async () =&gt; { try { await navigator.clipboard.writeText(
+
+("shareUrl").value); } catch (_) {}
+latex
+("copyBtn").textContent = "¡Copiado!"; setTimeout(() =&gt; { 
+
+("copyBtn").textContent = "Copiar enlace"; }, 1800);
+});
+
+latex
+("acceptBtn").addEventListener("click", () =&gt; { const canvas = 
+
+("confetti");
+const ctx = canvas.getContext("2d");
+canvas.width = innerWidth;
+canvas.height = innerHeight;
+const pieces = Array.from({ length: 70 }, () => ({
+x: Math.random() * canvas.width,
+y: -20 - Math.random() * 120,
+r: 4 + Math.random() * 5,
+vy: 2 + Math.random() * 3,
+color: ["#d99aa6", "#c8a25a", "#f2c6cf", "#fff"][Math.floor(Math.random() * 4)]
+}));
+let frames = 0;
+(function tick() {
+ctx.clearRect(0, 0, canvas.width, canvas.height);
+pieces.forEach((p) => {
+p.y += p.vy;
+ctx.fillStyle = p.color;
+ctx.fillRect(p.x, p.y, p.r, p.r * 0.7);
+});
+if (++frames < 120) requestAnimationFrame(tick);
+else ctx.clearRect(0, 0, canvas.width, canvas.height);
+})();
+});
+
+syncUI();
+</script>
+</body>
+</html>
