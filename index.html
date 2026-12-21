@@ -6,164 +6,234 @@
 <title>Invitación de Cumpleaños — Para Belen</title>
 <style>
 :root {
---ivory: #fbf7f2;
---rose: #d99aa6;
---rose-dark: #a65c6b;
---gold: #c8a25a;
---ink: #3c2f33;
---muted: #7a666c;
---card: #fffdfa;
---border: #ead9d3;
+  --ivory: #fbf7f2;
+  --rose: #d99aa6;
+  --rose-dark: #a65c6b;
+  --gold: #c8a25a;
+  --ink: #3c2f33;
+  --muted: #7a666c;
+  --card: #fffdfa;
+  --border: #ead9d3;
 }
 * { box-sizing: border-box; }
 body {
-margin: 0;
-min-height: 100vh;
-font-family: system-ui, -apple-system, sans-serif;
-background: radial-gradient(circle at top, #fffaf6, #f3e6e4);
-color: var(--ink);
-display: flex;
-justify-content: center;
-padding: 16px;
-overflow-y: auto;
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, "Times New Roman", serif;
+  background: radial-gradient(circle at top, #fffaf6, #f3e6e4);
+  color: var(--ink);
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+  overflow-y: auto;
 }
 .app {
-width: 100%;
-max-width: 460px;
-display: flex;
-flex-direction: column;
-gap: 12px;
+  width: 100%;
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 .topbar {
-display: flex;
-justify-content: flex-end;
-gap: 8px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
 }
 button {
-border: 1px solid var(--border);
-background: var(--card);
-color: var(--ink);
-border-radius: 999px;
-padding: 10px 14px;
-font-size: 14px;
-cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-family: system-ui, -apple-system, sans-serif;
+  cursor: pointer;
 }
 button.primary {
-background: linear-gradient(135deg, var(--gold), #b5893b);
-color: #fff;
-border: none;
-font-weight: 600;
-}
-button.whatsapp {
-background: #25d366;
-color: #fff;
-border: none;
-font-weight: 600;
+  background: linear-gradient(135deg, var(--gold), #b5893b);
+  color: #fff;
+  border: none;
+  font-weight: 600;
 }
 .card {
-position: relative;
-background: var(--card);
-border: 1px solid var(--border);
-border-radius: 24px;
-padding: 24px 20px;
-box-shadow: 0 14px 36px rgba(60, 47, 51, 0.08);
-overflow: visible;
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  padding: 28px 20px 30px;
+  box-shadow: 0 14px 36px rgba(60, 47, 51, 0.08);
+  overflow: hidden;
 }
 .envelope-front {
-background: #f5e9e4;
-border: 1px solid var(--border);
-border-radius: 20px;
-padding: 36px 20px;
-text-align: center;
-margin: 14px 0 20px;
-cursor: pointer;
+  background: #f5e9e4;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 36px 20px;
+  text-align: center;
+  margin: 14px 0 20px;
+  cursor: pointer;
+  font-family: system-ui, -apple-system, sans-serif;
 }
 .seal {
-width: 64px;
-height: 64px;
-margin: 14px auto;
-border-radius: 50%;
-background: var(--rose-dark);
-color: #fff;
-display: grid;
-place-items: center;
-font-size: 26px;
+  width: 64px;
+  height: 64px;
+  margin: 14px auto;
+  border-radius: 50%;
+  background: var(--rose-dark);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
 }
 .badge {
-display: inline-flex;
-align-items: center;
-gap: 8px;
-background: #fdf2f4;
-border: 1px solid #eccfd5;
-color: var(--rose-dark);
-padding: 6px 12px;
-border-radius: 999px;
-font-size: 13px;
-font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fdf2f4;
+  border: 1px solid #eccfd5;
+  color: var(--rose-dark);
+  padding: 6px 14px 6px 8px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: system-ui, -apple-system, sans-serif;
 }
-.corners {
-display: grid;
-grid-template-columns: repeat(4, 1fr);
-gap: 8px;
-margin: 12px 0 16px;
-text-align: center;
-font-size: 12px;
+.hk-corner {
+  position: absolute;
+  width: 68px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  pointer-events: none;
+  z-index: 2;
 }
-.corner-box {
-background: #fdf7f5;
-border: 1px solid var(--border);
-border-radius: 14px;
-padding: 8px 4px;
+.hk-corner.tl { top: 10px; left: 10px; }
+.hk-corner.tr { top: 10px; right: 10px; }
+.hk-corner.bl { bottom: 10px; left: 10px; }
+.hk-corner.br { bottom: 10px; right: 10px; }
+.hk-letter {
+  margin-top: -6px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--rose-dark);
+  color: #fff;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 3px 8px rgba(60, 47, 51, 0.15);
 }
-.corner-letter {
-display: inline-grid;
-place-items: center;
-width: 24px;
-height: 24px;
-margin-top: 4px;
-border-radius: 50%;
-background: var(--rose);
-color: #fff;
-font-weight: 700;
+.card-content {
+  position: relative;
+  z-index: 1;
+  padding: 46px 4px 52px;
 }
 .detail {
-background: #fcf8f6;
-border: 1px solid var(--border);
-border-radius: 16px;
-padding: 12px 14px;
-margin-bottom: 10px;
+  background: #fcf8f6;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
 }
-.detail strong { display: block; font-size: 12px; color: var(--muted); text-transform: uppercase; }
+.detail strong {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  font-family: system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.04em;
+}
+.detail span {
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.45;
+}
+.rsvp-box {
+  margin-top: 18px;
+  background: #f8efe9;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 26px 20px;
+  text-align: center;
+}
+.rsvp-heart {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--rose);
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  box-shadow: 0 6px 18px rgba(60, 47, 51, 0.06);
+}
+.rsvp-box h2 {
+  margin: 0 0 10px;
+  font-size: 30px;
+  font-weight: 500;
+}
+.rsvp-box p {
+  margin: 0 0 18px;
+  font-size: 18px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.wa-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #22c55e;
+  color: #fff;
+  text-decoration: none;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-weight: 600;
+  font-size: 17px;
+  padding: 14px 26px;
+  border-radius: 999px;
+  box-shadow: 0 10px 24px rgba(34, 197, 94, 0.25);
+}
+.footer-note {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  font-family: system-ui, -apple-system, sans-serif;
+}
 .actions { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
 .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
 .modal {
-position: fixed;
-inset: 0;
-background: rgba(0, 0, 0, 0.45);
-display: none;
-align-items: center;
-justify-content: center;
-padding: 16px;
-z-index: 30;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 30;
 }
 .modal.open { display: flex; }
 .modal-box {
-width: 100%;
-max-width: 440px;
-max-height: 88vh;
-overflow-y: auto;
-background: var(--card);
-border-radius: 20px;
-padding: 20px;
+  width: 100%;
+  max-width: 440px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--card);
+  border-radius: 20px;
+  padding: 20px;
+  font-family: system-ui, -apple-system, sans-serif;
 }
 label { display: block; font-size: 13px; margin-top: 10px; color: var(--muted); }
 input, textarea {
-width: 100%;
-margin-top: 4px;
-padding: 10px;
-border-radius: 12px;
-border: 1px solid var(--border);
-font-family: inherit;
+  width: 100%;
+  margin-top: 4px;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  font-family: inherit;
 }
 .hidden { display: none; }
 #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 40; }
@@ -172,73 +242,158 @@ font-family: inherit;
 <body>
 <canvas id="confetti"></canvas>
 <div class="app">
-<div class="topbar">
-<button id="openCustomizerBtn" type="button">Personalizar y compartir</button>
-</div>
+  <div class="topbar">
+    <button id="openCustomizerBtn" type="button">Personalizar y compartir</button>
+  </div>
 
-<section id="envelopeView" class="card">
-<div class="envelope-front" id="envelopeTap">
-<div style="font-size:18px;font-weight:600;">De: <span id="envFrom">Cristian</span></div>
-<div class="seal">♥</div>
-<div style="font-size:18px;font-weight:600;">Para: <span id="envTo">Belen</span></div>
-</div>
-<div class="actions">
-<button id="openCardBtn" class="primary" type="button">Abrir tu sorpresa</button>
-</div>
-</section>
+  <section id="envelopeView" class="card">
+    <div class="envelope-front" id="envelopeTap">
+      <div style="font-size:18px;font-weight:600;">De: <span id="envFrom">Cristian</span></div>
+      <div class="seal">♥</div>
+      <div style="font-size:18px;font-weight:600;">Para: <span id="envTo">Belen</span></div>
+    </div>
+    <div class="actions">
+      <button id="openCardBtn" class="primary" type="button">Abrir tu sorpresa</button>
+    </div>
+  </section>
 
-<section id="cardView" class="card hidden">
-<div class="toolbar">
-<button id="backBtn" type="button">← Sobre</button>
-<button id="audioBtn" type="button">♫ Mañanitas</button>
-</div>
+  <section id="cardView" class="card hidden">
+    <!-- Esquina superior izquierda: B -->
+    <div class="hk-corner tl" aria-hidden="true">
+      <svg viewBox="0 0 80 72" width="60" height="54">
+        <ellipse cx="40" cy="43" rx="31" ry="23" fill="#fff" stroke="#3c2f33" stroke-width="2.6"/>
+        <ellipse cx="22" cy="24" rx="8" ry="6" transform="rotate(-22 22 24)" fill="#e46b8a" stroke="#3c2f33" stroke-width="2"/>
+        <ellipse cx="36" cy="22" rx="8" ry="6" transform="rotate(18 36 22)" fill="#e46b8a" stroke="#3c2f33" stroke-width="2"/>
+        <circle cx="29" cy="23" r="4.5" fill="#f5a3b8" stroke="#3c2f33" stroke-width="1.8"/>
+        <ellipse cx="26" cy="45" rx="3.2" ry="4.6" fill="#3c2f33"/>
+        <ellipse cx="54" cy="45" rx="3.2" ry="4.6" fill="#3c2f33"/>
+        <ellipse cx="40" cy="49" rx="5" ry="3.4" fill="#f3c558" stroke="#3c2f33" stroke-width="1.8"/>
+        <line x1="5" y1="41" x2="17" y2="43" stroke="#3c2f33" stroke-width="2" stroke-linecap="round"/>
+        <line x1="6" y1="49" x2="17" y2="48" stroke="#3c2f33" stroke-width="2" stroke-linecap="round"/>
+        <line x1="63" y1="43" x2="75" y2="41" stroke="#3c2f33" stroke-width="2" stroke-linecap="round"/>
+        <line x1="63" y1="48" x2="74" y2="49" stroke="#3c2f33" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <div class="hk-letter">B</div>
+    </div>
 
-<div class="badge">
-<span>👮‍♀️</span>
-<span>Misión Secreta</span>
-</div>
+    <!-- Esquina superior derecha: C -->
+    <div class="hk-corner tr" aria-hidden="true">
+      <svg viewBox="0 0 80 72" width="60" height="54">
+        <ellipse cx="40" cy="43" rx="31" ry="23" fill="#fff" stroke="#3c2f33" stroke-width="2.6"/>
+        <ellipse cx="22" cy="24" rx="8" ry="6" transform="rotate(-22 22 24)" fill="#e46b8a" stroke="#3c2f33" stroke-width="2"/>
+        <ellipse cx="36" cy="22" rx="8" ry="6" transform="rotate(18 36 22)" fill="#e46b8a" stroke="#3c2f33" stroke-width="2"/>
+        <circle cx="29" cy="23" r="4.5" fill="#f5a3b8" stroke="#3c2f33" stroke-width="1.8"/>
+        <ellipse cx="26" cy="45" rx="3.2" ry="4.6" fill="#3c2f33"/>
+        <ellipse cx="54" cy="45" rx="3.2" ry="4.6" fill="#3c2f33"/>
+        <ellipse cx="40" cy="49" rx="5" ry="3.4" fill="#f3c558" stroke="#3c2f33" stroke-width="1.8"/>
+        <line x1="5" y1="41" x2="17" y2="43" stroke="#3c2f33" stroke-width="2" stroke-linecap="round"/>
+        <line x1="6" y1="49" x2="17" y2="48" stroke="#3c2f33" stroke-width="2" stroke-linecap="round"/>
+        <line x1="63" y1="43" x2="75" y2="41" stroke="#3c2f33" stroke-width="2" stroke-linecap="round"/>
+        <line x1="63" y1="48" x2="74" y2="49" stroke="#3c2f33" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <div class="hk-letter">C</div>
+    </div>
 
-<div class="corners">
-<div class="corner-box">🐱<div class="corner-letter">B</div></div>
-<div class="corner-box">🐱<div class="corner-letter">C</div></div>
-<div class="corner-box">🐱<div class="corner-letter">P</div></div>
-<div class="corner-box">🐱<div class="corner-letter">A</div></div>
-</div>
+    <!-- Esquina inferior izquierda: P -->
+    <div class="hk-corner bl" aria-hidden="true">
+      <svg viewBox="0 0 80 72" width="60" height="54">
+        <ellipse cx="40" cy="43" rx="31" ry="23" fill="#fff" stroke="#3c2f33" stroke-width="2.6"/>
+        <ellipse cx="22" cy="24" rx="8" ry="6" transform="rotate(-22 22 24)" fill="#e46b8a" stroke="#3c2f33" stroke-width="2"/>
+        <ellipse cx="36" cy="22" rx="8" ry="6" transform="rotate(18 36 22)" fill="#e46b8a" stroke="#3c2f33" stroke-width="2"/>
+        <circle cx="29" cy="23" r="4.5" fill="#f5a3b8" stroke="#3c2f33" stroke-width="1.8"/>
+        <ellipse cx="26" cy="45" rx="3.2" ry="4.6" fill="#3c2f33"/>
+        <ellipse cx="54" cy="45" rx="3.2" ry="4.6" fill="#3c2f33"/>
+        <ellipse cx="40" cy="49" rx="5" ry="3.4" fill="#f3c558" stroke="#3c2f33" stroke-width="1.8"/>
+        <line x1="5" y1="41" x2="17" y2="43" stroke="#3c2f33" stroke-width="2" stroke-linecap="round"/>
+        <line x1="6" y1="49" x2="17" y2="48" stroke="#3c2f33" stroke-width="2" stroke-linecap="round"/>
+        <line x1="63" y1="43" x2="75" y2="41" stroke="#3c2f33" stroke-width="2" stroke-linecap="round"/>
+        <line x1="63" y1="48" x2="74" y2="49" stroke="#3c2f33" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <div class="hk-letter">P</div>
+    </div>
 
-<h1 id="cardTitle" style="margin:8px 0 6px;font-size:24px;">Feliz Cumpleaños, Belen</h1>
-<p id="cardMessage" style="margin:0 0 14px;color:var(--muted);">Una celebración especial para ti.</p>
+    <!-- Esquina inferior derecha: A -->
+    <div class="hk-corner br" aria-hidden="true">
+      <svg viewBox="0 0 80 72" width="60" height="54">
+        <ellipse cx="40" cy="43" rx="31" ry="23" fill="#fff" stroke="#3c2f33" stroke-width="2.6"/>
+        <ellipse cx="22" cy="24" rx="8" ry="6" transform="rotate(-22 22 24)" fill="#e46b8a" stroke="#3c2f33" stroke-width="2"/>
+        <ellipse cx="36" cy="22" rx="8" ry="6" transform="rotate(18 36 22)" fill="#e46b8a" stroke="#3c2f33" stroke-width="2"/>
+        <circle cx="29" cy="23" r="4.5" fill="#f5a3b8" stroke="#3c2f33" stroke-width="1.8"/>
+        <ellipse cx="26" cy="45" rx="3.2" ry="4.6" fill="#3c2f33"/>
+        <ellipse cx="54" cy="45" rx="3.2" ry="4.6" fill="#3c2f33"/>
+        <ellipse cx="40" cy="49" rx="5" ry="3.4" fill="#f3c558" stroke="#3c2f33" stroke-width="1.8"/>
+        <line x1="5" y1="41" x2="17" y2="43" stroke="#3c2f33" stroke-width="2" stroke-linecap="round"/>
+        <line x1="6" y1="49" x2="17" y2="48" stroke="#3c2f33" stroke-width="2" stroke-linecap="round"/>
+        <line x1="63" y1="43" x2="75" y2="41" stroke="#3c2f33" stroke-width="2" stroke-linecap="round"/>
+        <line x1="63" y1="48" x2="74" y2="49" stroke="#3c2f33" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <div class="hk-letter">A</div>
+    </div>
 
-<div class="detail"><strong>Fecha</strong><span id="cardDate">Sábado, 2 de enero de 2027</span></div>
-<div class="detail"><strong>Hora</strong><span id="cardTime">12:20 PM</span></div>
-<div class="detail"><strong>El Plan</strong><span id="cardPlan">Una tarde pensada en ti para que disfrutes y te relajes.</span></div>
-<div class="detail"><strong>Vestimenta</strong><span id="cardDress">Ropa cómoda, llevar tus cosas de belleza como cremas, maquillaje y perfume. Es obligatorio ir con buena actitud, traje de baño y chanclas/sandalias.</span></div>
+    <div class="card-content">
+      <div class="toolbar">
+        <button id="backBtn" type="button">← Sobre</button>
+        <button id="audioBtn" type="button">♫ Mañanitas</button>
+      </div>
 
-<div class="actions">
-<button id="acceptBtn" class="primary" type="button">¡Sí, acepto la cita!</button>
-<a id="waConfirmLink" class="whatsapp" href="#" target="_blank" rel="noopener" style="text-align:center;text-decoration:none;padding:12px 14px;border-radius:999px;">Confirmar por WhatsApp</a>
-</div>
-</section>
+      <div class="badge">
+        <svg viewBox="0 0 80 66" width="34" height="28" aria-hidden="true">
+          <path d="M18 28 C20 12, 60 12, 62 28 Z" fill="#2c4c7e" stroke="#3c2f33" stroke-width="2.4"/>
+          <rect x="13" y="26" width="54" height="7" rx="3.5" fill="#1e355b" stroke="#3c2f33" stroke-width="2"/>
+          <circle cx="40" cy="21" r="5.5" fill="#f3c558" stroke="#3c2f33" stroke-width="1.8"/>
+          <ellipse cx="40" cy="46" rx="26" ry="18" fill="#fff" stroke="#3c2f33" stroke-width="2.4"/>
+          <ellipse cx="29" cy="47" rx="2.6" ry="3.8" fill="#3c2f33"/>
+          <ellipse cx="51" cy="47" rx="2.6" ry="3.8" fill="#3c2f33"/>
+          <ellipse cx="40" cy="51" rx="4" ry="2.6" fill="#f3c558" stroke="#3c2f33" stroke-width="1.6"/>
+          <line x1="11" y1="45" x2="21" y2="46.5" stroke="#3c2f33" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="59" y1="46.5" x2="69" y2="45" stroke="#3c2f33" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span>Misión Secreta</span>
+      </div>
+
+      <h1 id="cardTitle" style="margin:12px 0 6px;font-size:28px;font-weight:600;">Feliz Cumpleaños, Belen</h1>
+      <p id="cardMessage" style="margin:0 0 14px;color:var(--muted);font-family:system-ui,sans-serif;">Una celebración especial para ti.</p>
+
+      <div class="detail"><strong>Fecha</strong><span id="cardDate">Sábado, 2 de enero de 2027</span></div>
+      <div class="detail"><strong>Hora</strong><span id="cardTime">12:20 PM</span></div>
+      <div class="detail"><strong>El Plan</strong><span id="cardPlan">Una tarde pensada en ti para que disfrutes y te relajes.</span></div>
+      <div class="detail"><strong>Vestimenta</strong><span id="cardDress">Ropa cómoda, llevar tus cosas de belleza como cremas, maquillaje y perfume. Es obligatorio ir con buena actitud, traje de baño y chanclas/sandalias.</span></div>
+
+      <div class="actions">
+        <button id="acceptBtn" class="primary" type="button">¡Sí, acepto la cita!</button>
+      </div>
+
+      <div id="rsvpPanel" class="rsvp-box">
+        <div class="rsvp-heart">♥</div>
+        <h2>¡Qué emoción!</h2>
+        <p id="rsvpSummary">Nos vemos el <strong>Sábado, 2 de enero de 2027</strong> a las <strong>12:20 PM</strong>.</p>
+        <a id="waConfirmLink" class="wa-pill" href="#" target="_blank" rel="noopener">Enviar confirmación por WhatsApp</a>
+      </div>
+
+      <div class="footer-note">Hecho con cariño · Un día inolvidable</div>
+    </div>
+  </section>
 </div>
 
 <div id="customModal" class="modal">
-<div class="modal-box">
-<div style="display:flex;justify-content:space-between;align-items:center;">
-<strong>Personalizar y compartir</strong>
-<button id="closeModalBtn" type="button">✕</button>
-</div>
-<label>De<input id="inFrom" value="Cristian" /></label>
-<label>Para<input id="inTo" value="Belen" /></label>
-<label>Fecha<input id="inDate" value="Sábado, 2 de enero de 2027" /></label>
-<label>Hora<input id="inTime" value="12:20 PM" /></label>
-<label>El Plan<textarea id="inPlan" rows="2">Una tarde pensada en ti para que disfrutes y te relajes.</textarea></label>
-<label>Vestimenta<textarea id="inDress" rows="3">Ropa cómoda, llevar tus cosas de belleza como cremas, maquillaje y perfume. Es obligatorio ir con buena actitud, traje de baño y chanclas/sandalias.</textarea></label>
-<label>Tu WhatsApp (con lada, opcional)<input id="inPhone" placeholder="5255..." /></label>
-<label>Enlace generado<input id="shareUrl" readonly /></label>
-<div class="actions">
-<button id="copyBtn" type="button">Copiar enlace</button>
-<a id="shareWaBtn" class="whatsapp" href="#" target="_blank" rel="noopener" style="text-align:center;text-decoration:none;padding:12px 14px;border-radius:999px;">Compartir por WhatsApp</a>
-</div>
-</div>
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong>Personalizar y compartir</strong>
+      <button id="closeModalBtn" type="button">✕</button>
+    </div>
+    <label>De<input id="inFrom" value="Cristian" /></label>
+    <label>Para<input id="inTo" value="Belen" /></label>
+    <label>Fecha<input id="inDate" value="Sábado, 2 de enero de 2027" /></label>
+    <label>Hora<input id="inTime" value="12:20 PM" /></label>
+    <label>El Plan<textarea id="inPlan" rows="2">Una tarde pensada en ti para que disfrutes y te relajes.</textarea></label>
+    <label>Vestimenta<textarea id="inDress" rows="3">Ropa cómoda, llevar tus cosas de belleza como cremas, maquillaje y perfume. Es obligatorio ir con buena actitud, traje de baño y chanclas/sandalias.</textarea></label>
+    <label>Tu WhatsApp (con lada, opcional)<input id="inPhone" placeholder="5255..." /></label>
+    <label>Enlace generado<input id="shareUrl" readonly /></label>
+    <div class="actions">
+      <button id="copyBtn" type="button">Copiar enlace</button>
+      <a id="shareWaBtn" class="wa-pill" href="#" target="_blank" rel="noopener">Compartir por WhatsApp</a>
+    </div>
+  </div>
 </div>
 
 <audio id="birthdayAudio" src="mananitas.mp3" preload="auto" loop></audio>
@@ -273,6 +428,7 @@ function syncUI() {
   $("cardTime").textContent = fields.time;
   $("cardPlan").textContent = fields.plan;
   $("cardDress").textContent = fields.dress;
+  $("rsvpSummary").innerHTML = `Nos vemos el <strong>${fields.date}</strong> a las <strong>${fields.time}</strong>.`;
 
   const qs = new URLSearchParams(fields);
   const url = `${location.origin}${location.pathname}?${qs.toString()}`;
@@ -348,6 +504,7 @@ $("copyBtn").addEventListener("click", async () => {
 });
 
 $("acceptBtn").addEventListener("click", () => {
+  $("rsvpPanel").scrollIntoView({ behavior: "smooth", block: "center" });
   const canvas = $("confetti");
   const ctx = canvas.getContext("2d");
   canvas.width = innerWidth;
