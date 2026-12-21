@@ -244,113 +244,132 @@ font-family: inherit;
 <audio id="birthdayAudio" src="mananitas.mp3" preload="auto" loop></audio>
 
 <script>
-const $` = (id) => document.getElementById(id);
+const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 
 const fields = {
-from: params.get("from") || "Cristian",
-to: params.get("to") || "Belen",
-date: params.get("date") || "Sábado, 2 de enero de 2027",
-time: params.get("time") || "12:20 PM",
-plan: params.get("plan") || "Una tarde pensada en ti para que disfrutes y te relajes.",
-dress: params.get("dress") || "Ropa cómoda, llevar tus cosas de belleza como cremas, maquillaje y perfume. Es obligatorio ir con buena actitud, traje de baño y chanclas/sandalias.",
-phone: params.get("phone") || ""
+  from: params.get("from") || "Cristian",
+  to: params.get("to") || "Belen",
+  date: params.get("date") || "Sábado, 2 de enero de 2027",
+  time: params.get("time") || "12:20 PM",
+  plan: params.get("plan") || "Una tarde pensada en ti para que disfrutes y te relajes.",
+  dress: params.get("dress") || "Ropa cómoda, llevar tus cosas de belleza como cremas, maquillaje y perfume. Es obligatorio ir con buena actitud, traje de baño y chanclas/sandalias.",
+  phone: params.get("phone") || ""
 };
 
 function syncUI() {
-$("inFrom").value = fields.from; $("inTo").value = fields.to;
-$("inDate").value = fields.date; $("inTime").value = fields.time;
-$("inPlan").value = fields.plan; $("inDress").value = fields.dress;
-`$("inPhone").value = fields.phone;
+  $("inFrom").value = fields.from;
+  $("inTo").value = fields.to;
+  $("inDate").value = fields.date;
+  $("inTime").value = fields.time;
+  $("inPlan").value = fields.plan;
+  $("inDress").value = fields.dress;
+  $("inPhone").value = fields.phone;
 
-("envTo").textContent = fields.to;
-{fields.to}; $("cardDate").textContent = fields.date;
-$("cardTime").textContent = fields.time; $("cardPlan").textContent = fields.plan;
-`$("cardDress").textContent = fields.dress;
+  $("envFrom").textContent = fields.from;
+  $("envTo").textContent = fields.to;
+  $("cardTitle").textContent = `Feliz Cumpleaños, ${fields.to}`;
+  $("cardDate").textContent = fields.date;
+  $("cardTime").textContent = fields.time;
+  $("cardPlan").textContent = fields.plan;
+  $("cardDress").textContent = fields.dress;
 
-const qs = new URLSearchParams(fields);
-const url = ${location.origin}${location.pathname}?${qs.toString()};$("shareUrl").value = url;
+  const qs = new URLSearchParams(fields);
+  const url = `${location.origin}${location.pathname}?${qs.toString()}`;
+  $("shareUrl").value = url;
 
-const confirmMsg = ¡Sí, acepto la cita mi changuito hermoso ❤️😜😬! Nos vemos el ${fields.date} a las ${fields.time} para celebrar mi cumpleaños.;
-const cleanPhone = fields.phone.replace(/\D/g, "");
-{cleanPhone}?text={encodeURIComponent(confirmMsg)}`;
+  const confirmMsg = `¡Sí, acepto la cita mi changuito hermoso ❤️😜😬! Nos vemos el ${fields.date} a las ${fields.time} para celebrar mi cumpleaños.`;
+  const cleanPhone = fields.phone.replace(/\D/g, "");
+  $("waConfirmLink").href = cleanPhone
+    ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(confirmMsg)}`
+    : `https://wa.me/?text=${encodeURIComponent(confirmMsg)}`;
 
-const inviteMsg = Hola ${fields.to}, tienes una invitación especial de ${fields.from}: ${url};$("shareWaBtn").href = https://wa.me/?text=${encodeURIComponent(inviteMsg)}`;
+  const inviteMsg = `Hola ${fields.to}, tienes una invitación especial de ${fields.from}: ${url}`;
+  $("shareWaBtn").href = `https://wa.me/?text=${encodeURIComponent(inviteMsg)}`;
 }
 
 function openCard() {
-$("envelopeView").classList.add("hidden"); $("cardView").classList.remove("hidden");
-const audio = $("birthdayAudio"); audio.play().then(() =&gt; { $("audioBtn").textContent = "❚❚ Pausar"; }).catch(() => {});
+  $("envelopeView").classList.add("hidden");
+  $("cardView").classList.remove("hidden");
+  const audio = $("birthdayAudio");
+  audio.play().then(() => {
+    $("audioBtn").textContent = "❚❚ Pausar";
+  }).catch(() => {});
 }
 
-$("envelopeTap").addEventListener("click", openCard); $("openCardBtn").addEventListener("click", openCard);
-$("backBtn").addEventListener("click", () =&gt; { $("cardView").classList.add("hidden");
-`$("envelopeView").classList.remove("hidden");
+$("envelopeTap").addEventListener("click", openCard);
+$("openCardBtn").addEventListener("click", openCard);
+
+$("backBtn").addEventListener("click", () => {
+  $("cardView").classList.add("hidden");
+  $("envelopeView").classList.remove("hidden");
 });
 
-latex
-("audioBtn").addEventListener("click", () =&gt; { const audio = 
-
-("birthdayAudio");
-if (audio.paused) {
-audio.play().catch(() => {});
-latex
-("audioBtn").textContent = "❚❚ Pausar"; } else { audio.pause(); 
-
-("audioBtn").textContent = "♫ Mañanitas";
-}
+$("audioBtn").addEventListener("click", () => {
+  const audio = $("birthdayAudio");
+  if (audio.paused) {
+    audio.play().catch(() => {});
+    $("audioBtn").textContent = "❚❚ Pausar";
+  } else {
+    audio.pause();
+    $("audioBtn").textContent = "♫ Mañanitas";
+  }
 });
 
-("customModal").classList.add("open"));
-("customModal").classList.remove("open"));
-
-["inFrom","inTo","inDate","inTime","inPlan","inDress","inPhone"].forEach((id) => {
-latex
-(id).addEventListener("input", () =&gt; { fields.from = 
-
-("inFrom").value.trim() || "Cristian";
-fields.to = ("inDate").value.trim() || "Sábado, 2 de enero de 2027";
-fields.time = ("inPlan").value.trim();
-fields.dress = ("inPhone").value.trim();
-syncUI();
-});
+$("openCustomizerBtn").addEventListener("click", () => {
+  $("customModal").classList.add("open");
 });
 
-latex
-("copyBtn").addEventListener("click", async () =&gt; { try { await navigator.clipboard.writeText(
-
-("shareUrl").value); } catch (_) {}
-latex
-("copyBtn").textContent = "¡Copiado!"; setTimeout(() =&gt; { 
-
-("copyBtn").textContent = "Copiar enlace"; }, 1800);
+$("closeModalBtn").addEventListener("click", () => {
+  $("customModal").classList.remove("open");
 });
 
-latex
-("acceptBtn").addEventListener("click", () =&gt; { const canvas = 
-
-("confetti");
-const ctx = canvas.getContext("2d");
-canvas.width = innerWidth;
-canvas.height = innerHeight;
-const pieces = Array.from({ length: 70 }, () => ({
-x: Math.random() * canvas.width,
-y: -20 - Math.random() * 120,
-r: 4 + Math.random() * 5,
-vy: 2 + Math.random() * 3,
-color: ["#d99aa6", "#c8a25a", "#f2c6cf", "#fff"][Math.floor(Math.random() * 4)]
-}));
-let frames = 0;
-(function tick() {
-ctx.clearRect(0, 0, canvas.width, canvas.height);
-pieces.forEach((p) => {
-p.y += p.vy;
-ctx.fillStyle = p.color;
-ctx.fillRect(p.x, p.y, p.r, p.r * 0.7);
+["inFrom", "inTo", "inDate", "inTime", "inPlan", "inDress", "inPhone"].forEach((id) => {
+  $(id).addEventListener("input", () => {
+    fields.from = $("inFrom").value.trim() || "Cristian";
+    fields.to = $("inTo").value.trim() || "Belen";
+    fields.date = $("inDate").value.trim() || "Sábado, 2 de enero de 2027";
+    fields.time = $("inTime").value.trim() || "12:20 PM";
+    fields.plan = $("inPlan").value;
+    fields.dress = $("inDress").value;
+    fields.phone = $("inPhone").value.trim();
+    syncUI();
+  });
 });
-if (++frames < 120) requestAnimationFrame(tick);
-else ctx.clearRect(0, 0, canvas.width, canvas.height);
-})();
+
+$("copyBtn").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText($("shareUrl").value);
+  } catch (_) {}
+  $("copyBtn").textContent = "¡Copiado!";
+  setTimeout(() => {
+    $("copyBtn").textContent = "Copiar enlace";
+  }, 1800);
+});
+
+$("acceptBtn").addEventListener("click", () => {
+  const canvas = $("confetti");
+  const ctx = canvas.getContext("2d");
+  canvas.width = innerWidth;
+  canvas.height = innerHeight;
+  const pieces = Array.from({ length: 70 }, () => ({
+    x: Math.random() * canvas.width,
+    y: -20 - Math.random() * 120,
+    r: 4 + Math.random() * 5,
+    vy: 2 + Math.random() * 3,
+    color: ["#d99aa6", "#c8a25a", "#f2c6cf", "#fff"][Math.floor(Math.random() * 4)]
+  }));
+  let frames = 0;
+  (function tick() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach((p) => {
+      p.y += p.vy;
+      ctx.fillStyle = p.color;
+      ctx.fillRect(p.x, p.y, p.r, p.r * 0.7);
+    });
+    if (++frames < 120) requestAnimationFrame(tick);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  })();
 });
 
 syncUI();
