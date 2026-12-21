@@ -501,7 +501,7 @@ input, textarea {
 
       <div class="info-card">
         <div class="info-label">👗 VESTIMENTA</div>
-        <div class="info-value small" id="cardDress">Ropa cómoda, llevar tus cosas de belleza como cremas, maquillaje y perfume. Es obligatorio ir con buena actitud, traje de baño y chanclas/sandalias.</div>
+        <div class="info-value small" id="cardDress">Ropa cómoda, llevar tus cosas de belleza como cremas, maquillaje y perfume. Es obligatorio llevar traje de baño y chanclas/sandalias.</div>
       </div>
 
       <button id="acceptBtn" class="accept-btn" type="button">¡Sí, acepto la cita!</button>
@@ -511,7 +511,7 @@ input, textarea {
           <span>🤫 Pequeña pista...</span>
           <button id="closeClueBtn" class="clue-close" type="button" aria-label="Cerrar pista">×</button>
         </div>
-        <p class="clue-text">Solo te adelanto que el traje de baño, tus cremas y tu buena actitud serán parte clave de este día.</p>
+        <p class="clue-text">Será un día para que te relajes y la pases bien.</p>
       </div>
 
       <div id="rsvpPanel" class="rsvp-card hidden">
@@ -541,7 +541,7 @@ input, textarea {
     <label>Fecha<input id="inDate" value="Sábado, 2 de enero de 2027" /></label>
     <label>Hora<input id="inTime" value="12:20 PM" /></label>
     <label>El Plan<textarea id="inPlan" rows="2">Una tarde pensada en ti para que disfrutes y te relajes.</textarea></label>
-    <label>Vestimenta<textarea id="inDress" rows="3">Ropa cómoda, llevar tus cosas de belleza como cremas, maquillaje y perfume. Es obligatorio ir con buena actitud, traje de baño y chanclas/sandalias.</textarea></label>
+    <label>Vestimenta<textarea id="inDress" rows="3">Ropa cómoda, llevar tus cosas de belleza como cremas, maquillaje y perfume. Es obligatorio llevar traje de baño y chanclas/sandalias.</textarea></label>
     <label>Tu WhatsApp (con lada, opcional)<input id="inPhone" value="525588357421" placeholder="5255..." /></label>
     <label>Enlace generado (sin modo edición)<input id="shareUrl" readonly /></label>
     <div style="display:flex;flex-direction:column;gap:10px;margin-top:14px;">
@@ -570,7 +570,7 @@ const fields = {
   date: params.get("date") || "Sábado, 2 de enero de 2027",
   time: params.get("time") || "12:20 PM",
   plan: params.get("plan") || "Una tarde pensada en ti para que disfrutes y te relajes.",
-  dress: params.get("dress") || "Ropa cómoda, llevar tus cosas de belleza como cremas, maquillaje y perfume. Es obligatorio ir con buena actitud, traje de baño y chanclas/sandalias.",
+  dress: params.get("dress") || "Ropa cómoda, llevar tus cosas de belleza como cremas, maquillaje y perfume. Es obligatorio llevar traje de baño y chanclas/sandalias.",
   phone: params.get("phone") || "525588357421"
 };
 
