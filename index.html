@@ -440,7 +440,7 @@ input, textarea {
 <body>
 <canvas id="confetti"></canvas>
 <div class="app">
-  <div class="top-right">
+  <div id="adminBar" class="top-right hidden">
     <button id="openCustomizerBtn" class="pill-btn" type="button">⚙ Personalizar y compartir</button>
   </div>
 
@@ -543,7 +543,7 @@ input, textarea {
     <label>El Plan<textarea id="inPlan" rows="2">Una tarde pensada en ti para que disfrutes y te relajes.</textarea></label>
     <label>Vestimenta<textarea id="inDress" rows="3">Ropa cómoda, llevar tus cosas de belleza como cremas, maquillaje y perfume. Es obligatorio ir con buena actitud, traje de baño y chanclas/sandalias.</textarea></label>
     <label>Tu WhatsApp (con lada, opcional)<input id="inPhone" value="525588357421" placeholder="5255..." /></label>
-    <label>Enlace generado<input id="shareUrl" readonly /></label>
+    <label>Enlace generado (sin modo edición)<input id="shareUrl" readonly /></label>
     <div style="display:flex;flex-direction:column;gap:10px;margin-top:14px;">
       <button id="copyBtn" class="pill-btn" style="justify-content:center;" type="button">Copiar enlace</button>
       <a id="shareWaBtn" class="wa-btn" href="#" target="_blank" rel="noopener">Compartir por WhatsApp</a>
@@ -556,6 +556,13 @@ input, textarea {
 <script>
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
+
+// Cambia "cumple2027" por la clave secreta que quieras usar para abrir tu menú.
+const ADMIN_KEY = "cumple2027";
+const isAdmin = params.get("edit") === ADMIN_KEY;
+if (isAdmin) {
+  $("adminBar").classList.remove("hidden");
+}
 
 const fields = {
   from: params.get("from") || "Cristian",
@@ -667,6 +674,7 @@ $("closeClueBtn").addEventListener("click", () => {
 });
 
 $("openCustomizerBtn").addEventListener("click", () => {
+  if (!isAdmin) return;
   $("customModal").classList.add("open");
 });
 
@@ -676,6 +684,7 @@ $("closeModalBtn").addEventListener("click", () => {
 
 ["inFrom", "inTo", "inDate", "inTime", "inPlan", "inDress", "inPhone"].forEach((id) => {
   $(id).addEventListener("input", () => {
+    if (!isAdmin) return;
     fields.from = $("inFrom").value.trim() || "Cristian";
     fields.to = $("inTo").value.trim() || "Belen";
     fields.date = $("inDate").value.trim() || "Sábado, 2 de enero de 2027";
