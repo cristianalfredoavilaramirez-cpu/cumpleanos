@@ -542,7 +542,7 @@ input, textarea {
     <label>Hora<input id="inTime" value="12:20 PM" /></label>
     <label>El Plan<textarea id="inPlan" rows="2">Una tarde pensada en ti para que disfrutes y te relajes.</textarea></label>
     <label>Vestimenta<textarea id="inDress" rows="3">Ropa cómoda, llevar tus cosas de belleza como cremas, maquillaje y perfume. Es obligatorio ir con buena actitud, traje de baño y chanclas/sandalias.</textarea></label>
-    <label>Tu WhatsApp (con lada, opcional)<input id="inPhone" placeholder="5255..." /></label>
+    <label>Tu WhatsApp (con lada, opcional)<input id="inPhone" value="525588357421" placeholder="5255..." /></label>
     <label>Enlace generado<input id="shareUrl" readonly /></label>
     <div style="display:flex;flex-direction:column;gap:10px;margin-top:14px;">
       <button id="copyBtn" class="pill-btn" style="justify-content:center;" type="button">Copiar enlace</button>
@@ -564,7 +564,7 @@ const fields = {
   time: params.get("time") || "12:20 PM",
   plan: params.get("plan") || "Una tarde pensada en ti para que disfrutes y te relajes.",
   dress: params.get("dress") || "Ropa cómoda, llevar tus cosas de belleza como cremas, maquillaje y perfume. Es obligatorio ir con buena actitud, traje de baño y chanclas/sandalias.",
-  phone: params.get("phone") || ""
+  phone: params.get("phone") || "525588357421"
 };
 
 function renderKitty(letter) {
